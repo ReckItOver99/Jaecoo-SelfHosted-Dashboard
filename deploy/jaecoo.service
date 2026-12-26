@@ -1,0 +1,63 @@
+[Unit]
+Description=Jaecoo Web (self-hosted car dashboard)
+Documentation=file:///opt/jaecoo/README.md
+Wants=network-online.target
+After=network-online.target
+# The app exits if WEB_PASSWORD is missing; don't spin forever on a bad config.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=jaecoo
+Group=jaecoo
+WorkingDirectory=/opt/jaecoo
+# Secrets/config (mode 600, read by systemd as root). Values there override the
+# Environment= lines below, so don't set JAECOO_DATA_DIR in it.
+EnvironmentFile=/etc/jaecoo/jaecoo.env
+Environment=JAECOO_DATA_DIR=/var/lib/jaecoo
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HOME=/var/lib/jaecoo
+ExecStart=/opt/jaecoo/.venv/bin/python /opt/jaecoo/run.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+# /var/lib/jaecoo, created and chowned to jaecoo by systemd (mode 700)
+StateDirectory=jaecoo
+StateDirectoryMode=0700
+
+# ── Hardening ──
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/jaecoo
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+# Network: outbound HTTPS (443) and MQTT/TLS (8083) are plain AF_INET/AF_INET6.
+# AF_UNIX/AF_NETLINK are needed by glibc name resolution (systemd-resolved).
+# No IPAddressDeny= / port filtering here, so outbound 8083 is not blocked.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+# MemoryDenyWriteExecute is deliberately left off: it can break numpy/cffi.
+
+[Install]
+WantedBy=multi-user.target

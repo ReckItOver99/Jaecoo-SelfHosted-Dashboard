@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jaecoo">
+<meta name="application-name" content="Jaecoo">
+<title>Jaecoo</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+
+<!-- ───────── icon sprite (static) ───────── -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H4a1 1 0 0 1-1-1v-3.5l2.1-5.2A2 2 0 0 1 7 6h10a2 2 0 0 1 1.9 1.3l2.1 5.2V16a1 1 0 0 1-1 1h-1"/><path d="M3.5 12.5h17M10 17h4"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6.5 16v-5M11.5 16V5M16.5 16V9"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5V8H16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.8"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4C11 7 12 3.5 15 3.5c2.6 0 2.8 4-1.4 6.4M13.6 12c3.4-1 6.9 0 6.9 3 0 2.6-4 2.8-6.4-1.4M12 13.6c1 3.4 0 6.9-3 6.9-2.6 0-2.8-4 1.4-6.4M10.4 12C7 13 3.5 12 3.5 9c0-2.6 4-2.8 6.4 1.4"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.4 1.3 2.4V16h5v-.1c0-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 14H11l-1 7.5L18.5 10H12z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-shield-off" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21.5a6.5 6.5 0 0 0 6.5-6.5c0-3.6-2.5-5.6-3.6-9.2-1.6 1.6-2.6 3.4-2.6 5.2-1-.8-1.8-2-1.9-3.6C8.6 9.2 5.5 11.8 5.5 15A6.5 6.5 0 0 0 12 21.5z"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14.2V5a2 2 0 0 1 4 0v9.2a4 4 0 1 1-4 0z"/><path d="M12 16.5v.01"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 3.5h3.5l1.5 9h5.5a2 2 0 0 1 2 2V18H9.5a2 2 0 0 1-2-1.7z"/><path d="M9 21h10"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M3.3 10.5h6.5M14.2 10.5h6.5M12 14.2V21"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><path d="M4 19 8.5 5H20v14z"/><path d="M7 12h13"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-boot" viewBox="0 0 24 24"><path d="M3.5 14.5h17v4a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M4.5 14.5 7 6.5h10l2.5 8M10 17.5h4"/></symbol>
+  <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.8 18a9 9 0 1 1 16.4 0"/><path d="m12 14 4-4.5"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21V5.5A2.5 2.5 0 0 1 6.5 3h5A2.5 2.5 0 0 1 14 5.5V21M3 21h12M4 10.5h10"/><path d="M14 8.5h1.5a2 2 0 0 1 2 2v5.3a1.6 1.6 0 0 0 3.2 0V9l-3-3"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15M10 17l5-5-5-5M15 12H3.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v12M7 10.5l5 5 5-5M4.5 20.5h15"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+</svg>
+
+<!-- ───────── web login ───────── -->
+<section id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <img class="login-logo" src="/static/icon.svg" alt="" width="64" height="64">
+    <h1>Jaecoo</h1>
+    <p class="muted">Enter the web password from your <code>.env</code>.</p>
+    <label class="field">
+      <span class="sr-only">Password</span>
+      <input id="login-pw" type="password" autocomplete="current-password" placeholder="Password" required>
+    </label>
+    <button class="btn primary block" type="submit">Sign in</button>
+    <p id="login-err" class="err" role="alert"></p>
+  </form>
+</section>
+
+<!-- ───────── app ───────── -->
+<div id="app" class="app" hidden>
+  <nav class="nav" aria-label="Sections">
+    <div class="nav-brand"><img src="/static/icon.svg" alt="" width="32" height="32"><span>Jaecoo</span></div>
+    <button class="nav-btn" type="button" data-tab="overview"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><span>Overview</span></button>
+    <button class="nav-btn" type="button" data-tab="controls"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Controls</span></button>
+    <button class="nav-btn" type="button" data-tab="stats"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Stats</span></button>
+    <button class="nav-btn" type="button" data-tab="health"><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg><span>Health</span></button>
+    <button class="nav-btn" type="button" data-tab="log"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>Log</span></button>
+    <button class="nav-btn" type="button" data-tab="account"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Account</span></button>
+  </nav>
+
+  <div class="content">
+    <header class="top">
+      <div class="top-id">
+        <h1 id="car-name">Jaecoo</h1>
+        <div class="top-sub">
+          <span id="live-badge" class="badge"><i class="dot" aria-hidden="true"></i><span>—</span></span>
+          <span id="online" class="badge" hidden></span>
+          <span id="updated" class="muted"></span>
+        </div>
+      </div>
+      <button id="btn-read" class="btn icon-btn" type="button" title="Read latest data from the cloud (doesn't wake the car)">
+        <svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Read</span>
+      </button>
+    </header>
+
+    <div id="banner" class="banner" hidden>
+      <svg class="ic banner-ic" aria-hidden="true"><use href="#i-alert"/></svg>
+      <span class="spinner banner-spin" aria-hidden="true"></span>
+      <span id="banner-text" class="banner-text"></span>
+      <button id="banner-action" class="btn small" type="button" hidden>Open Account</button>
+    </div>
+
+    <main id="main">
+      <!-- ═════════ Overview ═════════ -->
+      <section id="tab-overview" class="tab" aria-labelledby="h-overview">
+        <h2 id="h-overview" class="sr-only">Overview</h2>
+
+        <div id="attention" class="card attention" hidden>
+          <div class="card-head"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><h3>Needs attention</h3></div>
+          <ul id="attention-list" class="att-list"></ul>
+          <div id="warnings" class="att-warn" hidden>
+            <div class="label">Warnings from the car</div>
+            <div id="warn-chips" class="chips"></div>
+            <p class="muted xs">Flags from the car's data feed. Not yet confirmed on every model.</p>
+          </div>
+        </div>
+
+        <div class="cols">
+          <section class="card hero" aria-label="Battery and range">
+            <div class="hero-main">
+              <div class="ring" id="ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="52"/>
+                  <circle class="ring-val" id="ring-val" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="ring-text">
+                  <div class="soc"><span id="soc">—</span><small>%</small></div>
+                  <div class="ring-cap">Battery</div>
+                </div>
+              </div>
+              <div class="hero-range">
+                <div class="label">EV range</div>
+                <div class="hero-big"><span id="range-ev">—</span><small class="du">mi</small></div>
+                <div id="soc-age" class="age"></div>
+                <div id="soc-note" class="muted sm"></div>
+              </div>
+            </div>
+
+            <dl class="stat-grid">
+              <div><dt><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>Total range</dt><dd><span id="range-total">—</span> <small class="du">mi</small></dd></div>
+              <div><dt><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>Fuel range</dt><dd><span id="range-fuel">—</span> <small class="du">mi</small></dd></div>
+              <div><dt><svg class="ic" aria-hidden="true"><use href="#i-fuel"/></svg>Fuel left</dt><dd><span id="fuel-l">—</span> <small id="fuel-unit">L</small></dd></div>
+              <div><dt><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg><span id="econ-label">Economy</span></dt><dd><span id="econ">—</span> <small id="econ-unit">mpg</small></dd></div>
+              <div class="span2"><dt><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>Odometer</dt><dd><span id="odo">—</span> <small class="du">mi</small> <span id="speed" class="moving" hidden></span></dd></div>
+            </dl>
+
+            <div class="hero-status">
+              <span id="lock-pill" class="pill"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>—</span></span>
+              <span id="closed-summary" class="muted sm"></span>
+            </div>
+
+            <div class="qa" role="group" aria-label="Quick actions">
+              <button class="qa-btn cmd" type="button" data-cmd="blocca" data-label="Lock" id="qa-lock">
+                <span class="qa-ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="qa-t">Lock</span></button>
+              <button class="qa-btn cmd warn" type="button" data-cmd="sblocca" data-confirm="Unlock the car?" data-yes="Unlock" data-label="Unlock" id="qa-unlock">
+                <span class="qa-ic"><svg class="ic" aria-hidden="true"><use href="#i-unlock"/></svg></span><span class="qa-t">Unlock</span></button>
+              <button class="qa-btn cmd js-clima-on" type="button" data-label="Climate on" id="qa-clima">
+                <span class="qa-ic"><svg class="ic" aria-hidden="true"><use href="#i-fan"/></svg></span><span class="qa-t">Climate<span class="qa-sub js-clima-sub">21° · 15m</span></span></button>
+              <button class="qa-btn cmd" type="button" data-cmd="clima_off" data-label="Climate off">
+                <span class="qa-ic"><svg class="ic" aria-hidden="true"><use href="#i-power"/></svg></span><span class="qa-t">Climate off</span></button>
+              <button class="qa-btn cmd" type="button" data-cmd="find_car" data-label="Flash lights">
+                <span class="qa-ic"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="qa-t">Flash</span></button>
+            </div>
+          </section>
+
+          <section id="charge-card" class="card charge" aria-labelledby="h-charge">
+            <div class="card-head">
+              <span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+              <h3 id="h-charge">Charging</h3>
+            </div>
+            <div id="charge-state" class="charge-state">—</div>
+            <div id="charge-detail" class="facts"></div>
+          </section>
+
+          <section class="card" aria-labelledby="h-body">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></span><h3 id="h-body">Doors, windows &amp; tyres</h3></div>
+            <div class="carviz">
+              <div class="tyre-col">
+                <div class="tyre" id="tyre-fl"></div>
+                <div class="tyre" id="tyre-rl"></div>
+              </div>
+              <svg class="car" id="car-svg" viewBox="0 0 140 260" role="img" aria-label="Top view of the car showing doors and windows">
+                <rect class="tyre-r" id="ty-fl" x="21" y="46" width="11" height="36" rx="4"/>
+                <rect class="tyre-r" id="ty-fr" x="108" y="46" width="11" height="36" rx="4"/>
+                <rect class="tyre-r" id="ty-rl" x="21" y="182" width="11" height="36" rx="4"/>
+                <rect class="tyre-r" id="ty-rr" x="108" y="182" width="11" height="36" rx="4"/>
+                <ellipse class="mirror" cx="25" cy="94" rx="6" ry="3.5"/>
+                <ellipse class="mirror" cx="115" cy="94" rx="6" ry="3.5"/>
+                <rect class="body" x="30" y="12" width="80" height="236" rx="32"/>
+                <path class="part" id="d-bonnet" d="M37 66 C52 60 88 60 103 66 L103 42 C103 26 90 18 70 18 C50 18 37 26 37 42 Z"/>
+                <path class="glass" d="M39 76 C55 68 85 68 101 76 L96 97 C80 92 60 92 44 97 Z"/>
+                <rect class="roof" x="44" y="99" width="52" height="79" rx="6"/>
+                <rect class="part glass" id="w-sun" x="52" y="106" width="36" height="42" rx="4"/>
+                <path class="glass" d="M44 181 C60 185 80 185 96 181 L100 197 C85 203 55 203 40 197 Z"/>
+                <path class="part" id="d-boot" d="M37 205 C54 211 86 211 103 205 L103 220 C103 236 90 242 70 242 C50 242 37 236 37 220 Z"/>
+                <rect class="part glass" id="w-fl" x="34" y="100" width="7" height="36" rx="2"/>
+                <rect class="part glass" id="w-rl" x="34" y="141" width="7" height="36" rx="2"/>
+                <rect class="part glass" id="w-fr" x="99" y="100" width="7" height="36" rx="2"/>
+                <rect class="part glass" id="w-rr" x="99" y="141" width="7" height="36" rx="2"/>
+                <line class="door" id="d-fl" x1="30" y1="97" x2="30" y2="138"/>
+                <line class="door" id="d-rl" x1="30" y1="140" x2="30" y2="180"/>
+                <line class="door" id="d-fr" x1="110" y1="97" x2="110" y2="138"/>
+                <line class="door" id="d-rr" x1="110" y1="140" x2="110" y2="180"/>
+              </svg>
+              <div class="tyre-col">
+                <div class="tyre" id="tyre-fr"></div>
+                <div class="tyre" id="tyre-rr"></div>
+              </div>
+            </div>
+            <dl class="kv-list">
+              <div><dt>Doors</dt><dd id="doors">—</dd></div>
+              <div><dt>Windows</dt><dd id="windows">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="card" aria-labelledby="h-sec">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 id="h-sec">Security</h3></div>
+            <dl class="kv-list">
+              <div><dt>Doors</dt><dd id="lock-state">—</dd></div>
+              <div><dt>Theft alarm</dt><dd class="dd-act"><span id="theft-state">—</span>
+                <button class="btn small" type="button" id="theft-check" title="Read-only check, doesn't wake the car">Check</button></dd></div>
+            </dl>
+          </section>
+
+          <section class="card" aria-labelledby="h-clim">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-fan"/></svg></span><h3 id="h-clim">Climate &amp; seats</h3></div>
+            <div class="temps">
+              <div><div class="label">Inside</div><div class="mid-num"><span id="t-inside">—</span><small>°C</small></div></div>
+              <div><div class="label">Car reports</div><div class="mid-num"><span id="t-target">—</span><small>°C</small></div><div id="t-sent" class="muted sm"></div></div>
+            </div>
+            <div id="climate" class="chips"></div>
+          </section>
+
+          <section class="card" aria-labelledby="h-loc">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><h3 id="h-loc">Location</h3><span id="loc-age" class="muted sm head-aside"></span></div>
+            <div id="loc" class="loc muted">No location logged yet.</div>
+            <a id="maps-link" class="btn block" target="_blank" rel="noopener noreferrer" hidden>
+              <svg class="ic" aria-hidden="true"><use href="#i-external"/></svg><span>Open in Maps</span></a>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═════════ Controls ═════════ -->
+      <section id="tab-controls" class="tab" aria-labelledby="h-controls" hidden>
+        <h2 id="h-controls" class="tab-title">Controls</h2>
+        <p class="muted sm intro">Commands go to the real car. It does one thing at a time, so each one takes 10–30 seconds. Climate and seat commands are refused while the car is switched on.</p>
+        <div id="cmd-status" class="card status-line" hidden>
+          <span class="label">Last command</span>
+          <span id="cmd-status-text"></span>
+        </div>
+
+        <div class="cols">
+          <section class="card" aria-labelledby="h-c-doors">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3 id="h-c-doors">Doors &amp; boot</h3><span class="state head-aside" id="cs-lock">—</span></div>
+            <div class="btn-grid">
+              <button class="btn cmd" type="button" data-cmd="blocca" data-label="Lock"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Lock</span></button>
+              <button class="btn cmd warn" type="button" data-cmd="sblocca" data-confirm="Unlock the car?" data-yes="Unlock" data-label="Unlock"><svg class="ic" aria-hidden="true"><use href="#i-unlock"/></svg><span>Unlock</span></button>
+              <button class="btn cmd warn" type="button" data-cmd="baule_apri" data-confirm="Open the boot?" data-yes="Open boot" data-label="Open boot"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg><span>Open boot</span></button>
+              <button class="btn cmd" type="button" data-cmd="baule_chiudi" data-label="Close boot"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg><span>Close boot</span></button>
+              <button class="btn cmd span2" type="button" data-cmd="find_car" data-label="Flash lights"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><span>Flash lights</span></button>
+            </div>
+            <p class="muted xs" id="cs-boot"></p>
+          </section>
+
+          <section class="card" aria-labelledby="h-c-clim">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-fan"/></svg></span><h3 id="h-c-clim">Climate</h3><span class="state head-aside" id="cs-climate">—</span></div>
+            <div class="dials">
+              <div class="dial">
+                <label for="temp" class="label">Temperature</label>
+                <div class="stepper">
+                  <button class="btn icon-only" type="button" id="temp-dn" aria-label="Lower temperature"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <output id="temp-val" for="temp" class="dial-val">21</output><span class="dial-unit">°C</span>
+                  <button class="btn icon-only" type="button" id="temp-up" aria-label="Raise temperature"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+                <input id="temp" type="range" min="16" max="30" step="0.5" value="21">
+              </div>
+              <div class="dial">
+                <label for="mins" class="label">Run for</label>
+                <div class="stepper">
+                  <button class="btn icon-only" type="button" id="mins-dn" aria-label="Shorter"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <output id="mins-val" for="mins" class="dial-val">15</output><span class="dial-unit">min</span>
+                  <button class="btn icon-only" type="button" id="mins-up" aria-label="Longer"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+                <input id="mins" type="range" min="5" max="30" step="5" value="15">
+              </div>
+            </div>
+            <div class="btn-grid">
+              <button class="btn primary cmd js-clima-on" type="button" id="clima-on" data-label="Start climate"><svg class="ic" aria-hidden="true"><use href="#i-fan"/></svg><span>Start climate</span></button>
+              <button class="btn cmd" type="button" data-cmd="clima_off" data-label="Stop climate"><svg class="ic" aria-hidden="true"><use href="#i-power"/></svg><span>Stop climate</span></button>
+            </div>
+            <h4 class="sub-h">Presets</h4>
+            <div class="rows">
+              <div class="tg"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Heat everything</span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="climate_heat_on" aria-label="Heat everything on">On</button><button class="btn cmd" type="button" data-cmd="climate_heat_off" aria-label="Heat everything off">Off</button></span></div>
+              <div class="tg"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-snow"/></svg>Cool everything</span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="climate_cool_on" aria-label="Cool everything on">On</button><button class="btn cmd" type="button" data-cmd="climate_cool_off" aria-label="Cool everything off">Off</button></span></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-c-defrost">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg></span><h3 id="h-c-defrost">Defrost &amp; heating</h3></div>
+            <div class="rows">
+              <div class="tg" data-state="Windscreen defrost"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Windscreen heating<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="defrost_parabrezza" data-v="on" aria-label="Windscreen defrost on">On</button><button class="btn cmd" type="button" data-cmd="defrost_parabrezza_off" data-v="off" aria-label="Windscreen defrost off">Off</button></span></div>
+              <div class="tg" data-state="Windscreen demist"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Windscreen demist<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="demist_on" data-v="on" aria-label="Windscreen demist on (runs the climate)">On</button><button class="btn cmd" type="button" data-cmd="demist_off" data-v="off" aria-label="Windscreen demist off (stops the climate)">Off</button></span></div>
+              <div class="tg" data-state="Rear defrost"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Rear window<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="defrost_lunotto" data-v="on" aria-label="Rear window defrost on">On</button><button class="btn cmd" type="button" data-cmd="defrost_lunotto_off" data-v="off" aria-label="Rear window defrost off">Off</button></span></div>
+              <div class="tg" data-state="Steering wheel heat"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wheel"/></svg>Steering wheel<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="volante_caldo" data-v="on" aria-label="Steering wheel heat on">On</button><button class="btn cmd" type="button" data-cmd="volante_caldo_off" data-v="off" aria-label="Steering wheel heat off">Off</button></span></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-c-seats">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-seat"/></svg></span><h3 id="h-c-seats">Seats</h3></div>
+            <h4 class="sub-h first">Front</h4>
+            <div class="rows">
+              <div class="tg" data-state="Driver seat heat"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Driver heat<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_guida_caldo" data-v="on" aria-label="Driver seat heat on">On</button><button class="btn cmd" type="button" data-cmd="sedile_guida_caldo_off" data-v="off" aria-label="Driver seat heat off">Off</button></span></div>
+              <div class="tg" data-state="Driver seat vent"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Driver vent<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_guida_aria" data-v="on" aria-label="Driver seat vent on">On</button><button class="btn cmd" type="button" data-cmd="sedile_guida_aria_off" data-v="off" aria-label="Driver seat vent off">Off</button></span></div>
+              <div class="tg" data-state="Passenger seat heat"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Passenger heat<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_passeggero_caldo" data-v="on" aria-label="Passenger seat heat on">On</button><button class="btn cmd" type="button" data-cmd="sedile_passeggero_caldo_off" data-v="off" aria-label="Passenger seat heat off">Off</button></span></div>
+              <div class="tg" data-state="Passenger seat vent"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Passenger vent<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_passeggero_aria" data-v="on" aria-label="Passenger seat vent on">On</button><button class="btn cmd" type="button" data-cmd="sedile_passeggero_aria_off" data-v="off" aria-label="Passenger seat vent off">Off</button></span></div>
+            </div>
+            <h4 class="sub-h">Rear</h4>
+            <div class="rows">
+              <div class="tg" data-state="Rear left seat heat"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Rear left heat<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_post_sx_caldo" data-v="on" aria-label="Rear left seat heat on">On</button><button class="btn cmd" type="button" data-cmd="sedile_post_sx_caldo_off" data-v="off" aria-label="Rear left seat heat off">Off</button></span></div>
+              <div class="tg" data-state="Rear right seat heat"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Rear right heat<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_post_dx_caldo" data-v="on" aria-label="Rear right seat heat on">On</button><button class="btn cmd" type="button" data-cmd="sedile_post_dx_caldo_off" data-v="off" aria-label="Rear right seat heat off">Off</button></span></div>
+              <div class="tg" data-state="Rear left seat vent"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Rear left vent<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_post_sx_aria" data-v="on" aria-label="Rear left seat vent on">On</button><button class="btn cmd" type="button" data-cmd="sedile_post_sx_aria_off" data-v="off" aria-label="Rear left seat vent off">Off</button></span></div>
+              <div class="tg" data-state="Rear right seat vent"><span class="tg-name"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Rear right vent<span class="tg-st"></span></span>
+                <span class="seg2"><button class="btn cmd" type="button" data-cmd="sedile_post_dx_aria" data-v="on" aria-label="Rear right seat vent on">On</button><button class="btn cmd" type="button" data-cmd="sedile_post_dx_aria_off" data-v="off" aria-label="Rear right seat vent off">Off</button></span></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-c-win">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-window"/></svg></span><h3 id="h-c-win">Windows &amp; sunroof</h3></div>
+            <p class="muted xs state-line" id="cs-windows"></p>
+            <div class="btn-grid">
+              <button class="btn cmd" type="button" data-cmd="finestrini_chiudi" data-label="Close windows"><svg class="ic" aria-hidden="true"><use href="#i-window"/></svg><span>Close windows</span></button>
+              <button class="btn cmd" type="button" data-cmd="ventilate_windows" data-label="Vent windows"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg><span>Vent windows</span></button>
+              <button class="btn cmd warn span2" type="button" data-cmd="finestrini_apri" data-confirm="Open all windows fully?" data-yes="Open windows" data-label="Open windows"><svg class="ic" aria-hidden="true"><use href="#i-window"/></svg><span>Open windows</span></button>
+              <button class="btn cmd" type="button" data-cmd="tetto_chiudi" data-label="Close sunroof"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Close sunroof</span></button>
+              <button class="btn cmd warn" type="button" data-cmd="tetto_apri" data-confirm="Open the sunroof?" data-yes="Open sunroof" data-label="Open sunroof"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Open sunroof</span></button>
+              <button class="btn cmd span2" type="button" data-cmd="tetto_ventila" data-confirm="Tilt the sunroof open to vent?" data-yes="Tilt it" data-label="Tilt sunroof" title="Not tested on every car"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Tilt sunroof (vent) <small class="muted">(untested)</small></span></button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-c-chg">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3 id="h-c-chg">Charging</h3><span class="state head-aside" id="cs-charge">—</span></div>
+            <div class="btn-grid">
+              <button class="btn cmd" type="button" data-cmd="ricarica_start" data-label="Start charging"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span>Start charging</span></button>
+              <button class="btn cmd" type="button" data-cmd="ricarica_stop" data-label="Stop charging"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Stop charging</span></button>
+            </div>
+            <h4 class="sub-h">Scheduled charging <span class="muted xs" id="cs-sched"></span></h4>
+            <div class="form-row">
+              <label class="field"><span class="label">Start</span><input id="sched-start" type="time" value="00:30"></label>
+              <label class="field"><span class="label">For (hours)</span><input id="sched-hours" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="6"></label>
+            </div>
+            <fieldset class="days-fs">
+              <legend class="label">Days</legend>
+              <div id="sched-days" class="days"></div>
+              <div class="presets">
+                <button class="link-btn" type="button" data-days="1,2,3,4,5,6,7">Every day</button>
+                <button class="link-btn" type="button" data-days="1,2,3,4,5">Weekdays</button>
+                <button class="link-btn" type="button" data-days="6,7">Weekends</button>
+              </div>
+            </fieldset>
+            <div class="btn-grid">
+              <button class="btn primary cmd" type="button" id="sched-on" data-label="Set schedule"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>Set schedule</span></button>
+              <button class="btn cmd" type="button" data-cmd="ricarica_prog_off" data-label="Turn schedule off"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Schedule off</span></button>
+            </div>
+            <p class="muted xs">The car has no remote charge-limit setting. Set that on the car's screen.</p>
+          </section>
+
+          <section class="card" aria-labelledby="h-c-alarm">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 id="h-c-alarm">Alarm &amp; diagnostics</h3><span class="state head-aside" id="cs-theft">—</span></div>
+            <div class="btn-grid">
+              <button class="btn cmd" type="button" data-cmd="alarm_theft_on" data-label="Theft alarm on"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Theft alarm on</span></button>
+              <button class="btn cmd warn" type="button" data-cmd="alarm_theft_off" data-confirm="Turn the theft alarm off?" data-yes="Turn off" data-label="Theft alarm off"><svg class="ic" aria-hidden="true"><use href="#i-shield-off"/></svg><span>Theft alarm off</span></button>
+              <button class="btn cmd span2" type="button" data-cmd="locate_car" data-label="Locate" title="Asks the car for a GPS fix. This wakes the car."><svg class="ic" aria-hidden="true"><use href="#i-crosshair"/></svg><span>Locate <small class="muted">(wakes car)</small></span></button>
+              <button class="btn span2" type="button" id="refresh-full" title="Turns climate on for about a minute so the battery wakes and reports live values"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Full refresh <small class="muted">(runs climate ~1 min)</small></span></button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═════════ Stats ═════════ -->
+      <section id="tab-stats" class="tab" aria-labelledby="h-stats" hidden>
+        <div class="tab-head">
+          <h2 id="h-stats" class="tab-title">Stats</h2>
+          <div class="seg" id="range-seg" role="group" aria-label="Time range">
+            <button type="button" data-days="1" aria-pressed="false">24h</button>
+            <button type="button" data-days="7" aria-pressed="false">7d</button>
+            <button type="button" data-days="30" aria-pressed="true" class="active">30d</button>
+            <button type="button" data-days="90" aria-pressed="false">90d</button>
+            <button type="button" data-days="365" aria-pressed="false">1y</button>
+          </div>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <div class="chart-grid">
+          <section class="card"><div class="card-head"><h3>Battery %</h3></div><div class="chart"><canvas id="soc-chart" aria-label="Battery percentage over time" role="img"></canvas></div></section>
+          <section class="card"><div class="card-head"><h3>Distance per day</h3></div><div class="chart"><canvas id="daily-chart" aria-label="Distance driven per day" role="img"></canvas></div></section>
+        </div>
+        <section class="card"><div class="card-head"><h3>Trips</h3></div><p class="muted sm">Tap a trip for its breakdown: speed, climate, engine, regeneration and peak draw.</p><div class="table-wrap"><table id="trips" class="stack"></table></div></section>
+        <section class="card"><div class="card-head"><h3>Charging sessions</h3></div><div class="table-wrap"><table id="charges" class="stack"></table></div></section>
+        <section class="card"><div class="card-head"><h3>Parked battery drain</h3></div>
+          <p class="muted sm">Battery lost while parked, measured between two readings with the car awake. For the likely causes of each one, see Health.</p>
+          <div class="table-wrap"><table id="parked" class="stack"></table></div></section>
+        <p class="muted sm foot">Logging only happens while this server is running.
+          <a id="csv" class="inline-link" href="#"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download raw samples (CSV)</a></p>
+      </section>
+
+      <!-- ═════════ Health ═════════ -->
+      <section id="tab-health" class="tab" aria-labelledby="h-health" hidden>
+        <div class="tab-head">
+          <h2 id="h-health" class="tab-title">Health</h2>
+          <button class="btn small" type="button" id="health-reload"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Reload</span></button>
+        </div>
+        <div class="cols">
+          <section class="card" aria-labelledby="h-hf">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><h3 id="h-hf">Warnings and fault flags</h3></div>
+            <div id="hf-sum"></div>
+            <p class="muted sm">Every warning, fault or alarm field the car sends, as it last reported it. Jaecoo's cloud doesn't send diagnostic trouble codes (DTCs). These flags are the closest thing, and any change is logged below.</p>
+            <div class="table-wrap"><table id="hf-table" class="stack"></table></div>
+          </section>
+          <section class="card" aria-labelledby="h-ht">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-thermo"/></svg></span><h3 id="h-ht">Temperatures</h3></div>
+            <p class="muted sm">Temperature fields the car reports (tyres are on Overview). The cabin reading only updates while the car is on. Jaecoo's cloud isn't known to send an outside temperature.</p>
+            <dl class="kv-list" id="ht-list"></dl>
+          </section>
+          <section class="card" aria-labelledby="h-hc">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><h3 id="h-hc">Connection and wake-ups</h3></div>
+            <dl class="kv-list" id="hc-list"></dl>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="h-hm">
+          <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><h3 id="h-hm">Car messages</h3><span class="state head-aside" id="hm-unread"></span></div>
+          <p class="muted sm">The official app's message centre: tyre-pressure and theft alerts, software-update and dealer notices. Read-only: opening it here doesn't mark anything as read in the app.</p>
+          <div class="table-wrap"><table id="hm-table" class="stack"></table></div>
+          <button class="btn small" type="button" id="hm-reload"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Check for new messages</span></button>
+        </section>
+
+        <section class="card" aria-labelledby="h-hp">
+          <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3 id="h-hp">Battery drain while parked</h3></div>
+          <p class="muted sm">Each time the car was parked between drives or charges: how much battery went, how much of it went while the car was awake (climate, 12&nbsp;V top-ups) and while asleep, and the most likely reasons. These are estimates from what the car reports, not measurements. Last 30 days.</p>
+          <div id="hp-list" class="park-list"></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-he">
+          <div class="card-head"><h3 id="h-he">Failed commands and error codes</h3></div>
+          <div class="table-wrap"><table id="he-table" class="stack"></table></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-hx">
+          <div class="card-head"><h3 id="h-hx">State changes the car reported</h3>
+            <label class="head-aside check sm"><input type="checkbox" id="hx-faults"> Warnings only</label></div>
+          <p class="muted sm">Doors, lock, windows, climate, charging, warning flags and anything else that isn't a continuous reading, each time it changed.</p>
+          <div class="table-wrap"><table id="hx-table" class="stack"></table></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-ha">
+          <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h3 id="h-ha">API explorer</h3></div>
+          <p class="muted sm">Every read-only call known from the official app. Each one only reads; none of them wakes or controls the car. Identifiers and secrets are hidden in the output. All car commands are on the Controls tab.</p>
+          <div class="api-grid" id="ha-grid"></div>
+          <div class="api-out" id="ha-out" hidden>
+            <div class="api-meta" id="ha-meta"></div>
+            <pre class="mono" id="ha-json"></pre>
+          </div>
+          <div class="card-head api-wake"><h3>Wake the car</h3></div>
+          <p class="muted sm">Asks Jaecoo to text the car's modem so it comes online (the same as the official app's wake). It acts on the car, uses a little 12&nbsp;V battery and is rate-limited by Jaecoo, so it's only worth using right before sending a command to a car that has been asleep for a long time.</p>
+          <button class="btn" type="button" id="ha-wake"><svg class="ic" aria-hidden="true"><use href="#i-power"/></svg><span>Wake car (SMS)</span></button>
+        </section>
+      </section>
+
+      <!-- ═════════ Log ═════════ -->
+      <section id="tab-log" class="tab" aria-labelledby="h-log" hidden>
+        <h2 id="h-log" class="tab-title">Log</h2>
+        <section class="card"><div class="card-head"><h3>Events</h3><button class="btn small head-aside" type="button" id="events-reload">Reload</button></div>
+          <div class="table-wrap"><table id="events" class="stack"></table></div></section>
+        <section class="card">
+          <div class="card-head"><h3>Raw car data</h3></div>
+          <p class="muted sm">Every field the cloud has sent for your car. "Last awake" is the most recent reading taken while the car was on, which is when values are real. Use it to spot fields worth adding to the dashboard.</p>
+          <div class="form-row search-row">
+            <label class="field search"><span class="sr-only">Filter fields</span>
+              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="raw-filter" type="search" placeholder="Filter, e.g. tyre, seat, temp" autocomplete="off"></label>
+            <button class="btn" type="button" id="raw-load">Load raw data</button>
+          </div>
+          <p class="muted xs" id="raw-count"></p>
+          <div class="table-wrap"><table id="raw" class="stack raw"></table></div>
+        </section>
+      </section>
+
+      <!-- ═════════ Account ═════════ -->
+      <section id="tab-account" class="tab" aria-labelledby="h-account" hidden>
+        <h2 id="h-account" class="tab-title">Account</h2>
+        <div class="cols">
+          <section class="card" aria-labelledby="h-acc-car">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><h3 id="h-acc-car">Car account</h3></div>
+            <dl class="kv-list">
+              <div><dt>Session</dt><dd id="sess">—</dd></div>
+              <div><dt>Push channel (MQTT)</dt><dd id="mqtt">—</dd></div>
+              <div><dt>VIN</dt><dd id="vin" class="mono">—</dd></div>
+            </dl>
+            <div class="btn-grid one">
+              <button class="btn" type="button" id="sess-check"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>Check session</span></button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-acc-otp">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><h3 id="h-acc-otp">Sign in to the car</h3></div>
+            <p class="muted sm">Sign-in uses a one-time code sent to the email in <code>.env</code>. If you sign in to the official app with the same account, this session will be kicked out. A second account with delegated access to the car avoids that.</p>
+            <ol class="steps">
+              <li><span class="step-n" aria-hidden="true">1</span>
+                <button class="btn primary" type="button" id="otp-req"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Email me a code</span></button></li>
+              <li><span class="step-n" aria-hidden="true">2</span>
+                <div class="otp-row">
+                  <label class="field"><span class="sr-only">Code from email</span>
+                    <input id="otp-code" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from email"></label>
+                  <button class="btn primary" type="button" id="otp-ok">Confirm</button>
+                </div></li>
+            </ol>
+          </section>
+
+          <section class="card" aria-labelledby="h-acc-app">
+            <div class="card-head"><span class="head-ic"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><h3 id="h-acc-app">This app</h3></div>
+            <div class="field-line">
+              <span class="label" id="theme-l">Theme</span>
+              <div class="seg" id="theme-seg" role="group" aria-labelledby="theme-l">
+                <button type="button" data-theme-set="auto" aria-pressed="true" class="active">Auto</button>
+                <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+                <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
+            <div class="btn-grid one">
+              <button class="btn" type="button" id="web-logout"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>Lock this web page</span></button>
+              <button class="btn danger" type="button" id="car-signout"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg><span>Sign out of car account</span></button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<dialog id="modal" class="modal" aria-labelledby="modal-title" aria-describedby="modal-text">
+  <div class="modal-ic"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></div>
+  <h2 id="modal-title">Are you sure?</h2>
+  <p id="modal-text"></p>
+  <div class="modal-btns">
+    <button class="btn" type="button" id="modal-no" autofocus>Cancel</button>
+    <button class="btn primary" type="button" id="modal-yes">Yes, do it</button>
+  </div>
+</dialog>
+
+<!-- trip detail -->
+<dialog id="trip-dlg" class="modal sheet" aria-labelledby="trip-title">
+  <div class="sheet-head"><h2 id="trip-title">Trip</h2>
+    <button class="btn small icon-only" type="button" id="trip-close" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div id="trip-body"></div>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-relevant="additions text"></div>
+
+<script src="/static/vendor/chart-4.4.1.umd.js"></script>
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>

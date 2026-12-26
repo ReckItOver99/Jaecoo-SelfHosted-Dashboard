@@ -1,0 +1,4 @@
+Vendored from https://github.com/chery-connect-ha/omoda-jaecoo-ha
+commit: 37f8f2bff042a5d2177ea7d2da754ec1df09a333
+paths: custom_components/omoda_jaecoo/core/*.py, cert_bundle.py, certs/store.json
+License: MIT (see LICENSE). Unmodified.
